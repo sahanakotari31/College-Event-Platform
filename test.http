@@ -1,0 +1,48 @@
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Student",
+  "email": "teststudent@example.com",
+  "password": "TestPass123!",
+  "studentId": "TEST001"
+}
+
+### Student Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "riya@gmail.com",
+  "password": "Riya123"
+}
+
+### Admin Login
+POST http://localhost:5000/api/admin/login
+Content-Type: application/json
+
+{
+  "email": "sahanakotari31@gmail.com",
+  "password": "Sahana@2031"
+}
+
+### Create Event (Admin Only)
+POST http://localhost:5000/api/events
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiNmIyMGYxOGVlZDI0YzJkMTAyYjEyODE4Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk3Mzk0NTQ4LCJleHAiOjE3OTc0ODA5NDh9.oVrozo-v4rwcfjzPYCF1kcM96mKH7uJdmlkpjiyVuRg
+
+{
+  "title": "Annual Day",
+  "description": "Our college annual day celebration.",
+  "category": "Cultural",
+  "date": "2027-01-20",
+  "time": "10:00 AM",
+  "venue": "College Auditorium",
+  "registrationDeadline": "2027-01-15",
+  "maxParticipants": 200
+}
+
+### Register Student for an Event
+POST http://localhost:5000/api/events/6b2212fcd4f93a513e5e9f56/register
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI2YjIyNDczNjc3ZmZjY2M1MDFiNDQwZDMiLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc5NzQwOTQxNCwiZXhwIjoxNzk3NDk1ODE0fQ.ZzwSD1_AuxClcy0HATQm1vebK78X2k3oOxA8lxVWzpE
